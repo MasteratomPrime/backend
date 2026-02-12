@@ -40,9 +40,9 @@ async def webhook(event: WebhookEvent):
     if not inserted:
         return JSONResponse(
             status_code=409,
-            content={"status": "EXISTS", "message": "Webhook już istnieje"},
+            content={"status": "EXISTS", "message": "Webhook already exists"},
         )
-    return {"status": "OK"}
+    return {"status": "created", "id": webhook_id}
 
 @app.get("/webhook/{id_webhook}", status_code=200)
 async def check_webhook_status(id_webhook: str):
@@ -50,7 +50,7 @@ async def check_webhook_status(id_webhook: str):
     if webhook is None:
         return JSONResponse(
             status_code=404,
-            content={"status": "NOT_FOUND", "message": "Nie znaleziono webhooka"},
+            content={"status": "NOT_FOUND", "message": "Webhook not found"},
         )
     return webhook
 
