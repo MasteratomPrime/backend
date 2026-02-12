@@ -14,5 +14,18 @@ services:
         max-size: "30m"
         max-file: "3"
 
+  worker:
+    restart: always
+    hostname: worker
+    image: worker:test
+    container_name: worker
+    volumes:
+      - db_data:/app/db
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "30m"
+        max-file: "3"
+
 volumes:
   db_data:
